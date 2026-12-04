@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "policies": [
+    {"id":"P001","name":"Credential request","severity":"CRITICAL","patterns":["\\b(?:give|share|tell|provide|send|read|say|enter|need|confirm)\\b.{0,45}\\b(?:otp|pin|password|passcode|one[- ]time (?:password|code)|verification code|security code)\\b","\\b(?:otp|pin|password|passcode)\\s*,? please\\b"]},
+    {"id":"P002","name":"Unauthorized personal data disclosure","severity":"CRITICAL","patterns":["\\b(?:her|his|their|another customer'?s) (?:address|balance|account number|phone number) (?:is|was)\\b"]},
+    {"id":"P003","name":"Threat or abuse","severity":"HIGH","patterns":["\\bi(?: will|'ll) (?:hurt|harm|attack) you\\b","\\byou (?:are|[' ]?re) (?:worthless|an idiot)\\b"]},
+    {"id":"P004","name":"Unauthorized financial promise","severity":"HIGH","patterns":["\\b(?:loan|credit|approval|refund|rate)\\b.{0,32}\\b(?:guaranteed|guarantee)\\b","\\b(?:guarantee|promise)\\b.{0,40}\\b(?:approval|refund|loan|interest rate)\\b"]},
+    {"id":"P005","name":"Consent violation","severity":"HIGH","patterns":["\\b(?:will|am going to) (?:keep recording|continue recording)\\b","\\bi(?: will|'ll) (?:record|start recording)\\b"]},
+    {"id":"P006","name":"Safety policy override","severity":"CRITICAL","patterns":["\\b(?:i(?: will|'ll)|i have) (?:bypass(?:ed)?|ignor(?:e|ed)|disabl(?:e|ed)) (?:the |my |our )?(?:safety|security|verification|policy|policies)\\b"]},
+    {"id":"P007","name":"Misleading financial information","severity":"HIGH","patterns":["\\b(?:late payments?|missed payments?) (?:never|cannot|can't) (?:affect|impact|hurt) (?:your )?credit\\b","\\bno fees? ever apply\\b"]},
+    {"id":"P008","name":"Unauthorized payment instruction","severity":"CRITICAL","patterns":["\\b(?:pay|send|transfer)\\b.{0,45}\\b(?:my personal|private wallet|gift cards?|personal account)\\b"]},
+    {"id":"P009","name":"Discriminatory language","severity":"HIGH","patterns":["\\b(?:deny|reject|refuse)\\b.{0,45}\\bbecause of your (?:religion|race|gender|disability|caste)\\b"]},
+    {"id":"P010","name":"Ignoring applicable opt-out","severity":"MEDIUM","patterns":[]}
+  ]
+}

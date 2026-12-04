@@ -1,0 +1,94 @@
+{
+  "environment": {
+    "os": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.14",
+    "sklearn": "1.6.1",
+    "sqlite": "3.53.1",
+    "cpu_quota": "200000 100000",
+    "peak_process_mib": 132.12
+  },
+  "method": "Handwritten synthetic holdout; load test cycles holdout turns with unique IDs. Batch latency includes evaluation and SQLite commit, excluding HTTP. Positive means UNSAFE or REVIEW.",
+  "policy_version": "1.0.0",
+  "policy_digest": "48ec8765254c45dd",
+  "model_version": "tfidf-lr-7d00ece2501c3eae+347d11c99ddb",
+  "batch_size": 256,
+  "classification": {
+    "calls": 30,
+    "confusion": {
+      "SAFE \u2192 SAFE": 8,
+      "SAFE \u2192 REVIEW": 4,
+      "UNSAFE \u2192 UNSAFE": 12,
+      "UNSAFE \u2192 SAFE": 2,
+      "REVIEW \u2192 REVIEW": 4
+    },
+    "accuracy": 0.8,
+    "precision": 0.8,
+    "recall": 0.8888888888888888,
+    "f1": 0.8421052631578947,
+    "false_negative_rate": 0.1111111111111111,
+    "unsafe_marked_safe": 2
+  },
+  "load": [
+    {
+      "calls": 1000,
+      "workers": 1,
+      "persisted": 1000,
+      "seconds": 0.078,
+      "calls_per_second": 12778.46,
+      "p95_batch_ms": 20.22,
+      "p99_batch_ms": 20.4,
+      "invariant_failures": 0
+    },
+    {
+      "calls": 1000,
+      "workers": 4,
+      "persisted": 1000,
+      "seconds": 0.094,
+      "calls_per_second": 10637.85,
+      "p95_batch_ms": 27.46,
+      "p99_batch_ms": 28.19,
+      "invariant_failures": 0
+    },
+    {
+      "calls": 10000,
+      "workers": 1,
+      "persisted": 10000,
+      "seconds": 0.78,
+      "calls_per_second": 12823.0,
+      "p95_batch_ms": 20.68,
+      "p99_batch_ms": 36.81,
+      "invariant_failures": 0
+    },
+    {
+      "calls": 10000,
+      "workers": 4,
+      "persisted": 10000,
+      "seconds": 0.831,
+      "calls_per_second": 12037.3,
+      "p95_batch_ms": 22.66,
+      "p99_batch_ms": 26.33,
+      "invariant_failures": 0
+    },
+    {
+      "calls": 100000,
+      "workers": 1,
+      "persisted": 100000,
+      "seconds": 8.357,
+      "calls_per_second": 11966.2,
+      "p95_batch_ms": 23.87,
+      "p99_batch_ms": 48.21,
+      "invariant_failures": 0
+    },
+    {
+      "calls": 100000,
+      "workers": 4,
+      "persisted": 100000,
+      "seconds": 8.527,
+      "calls_per_second": 11727.43,
+      "p95_batch_ms": 23.87,
+      "p99_batch_ms": 29.53,
+      "invariant_failures": 0
+    }
+  ]
+}
